@@ -16,6 +16,50 @@ html {
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
   background-color: #1b1919;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  align-items: flex-end;
+  inline-size: 1140px;
+  gap: 30px;
+}
+
+.search-form {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.content__details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-inline-size: 0;
+  align-self: stretch;
+  gap: 26px;
+}
+
+.content__list-container {
+  block-size: 298px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.content__list-item {
+  padding: 0 3px;
 }
 
 h1,
@@ -37,7 +81,7 @@ ol {
   list-style: none;
 }
 
-/* Кастомный скроллбар */
+/* скроллбар */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
@@ -48,4 +92,202 @@ ol {
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background-color: #D9D9D9;
+}
+
+.result__video-container { /* Шаг 2. Уточнение размеров */
+  inline-size: 711px;
+  block-size: 386px;
+  margin-bottom: 16px;
+}
+
+.result__video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.content__video-card {
+  display: flex;
+  align-items: flex-start;
+}
+
+.content__video-card-thumbnail {
+  block-size: 103px;
+  min-inline-size: 194px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.content__video-card-description-container {
+  flex-grow: 1;
+  min-inline-size: 0;
+}
+
+.search-form__fieldset-title { /* Шаг 3. Стили текстов */
+  font-size: inherit;
+  font-weight: 400;
+  margin-block-end: 5px;
+}
+
+.title,
+.content__video-card-title {
+  font-family: Oswald, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 75px;
+  line-height: 0.94;
+}
+
+.content__video-card-title {
+  font-size: 30px;
+  line-height: 1;
+  margin-block-end: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.content__video-card-description {
+  line-height: 0.9;
+  line-clamp: 4;
+  max-block-size: 4lh;
+  overflow: hidden;
+}
+
+.content__accent {
+  color: #545050;
+}
+
+.content__card-link {
+  display: block; /* Шаг 6- блочный */
+  color: inherit;
+  text-decoration: none;
+}
+
+.content__card-link_current {
+  background-color: #1E1C1C;
+}
+
+.content__card-link:active {
+  background-color: #545050;
+}
+
+.content__card-link:hover { /* Шаг 6- подчеркивание */
+  text-decoration: underline;
+}
+
+.content__card-link:focus {
+  outline: none; /* Шаг 6- дефолд обводка */
+}
+
+.content__card-link:focus-visible {
+  outline: 1px solid #fff; /* Шаг 6 */
+}
+
+.visually-hidden { /* Шаг 4. Стилизация формы */
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search-form__checkbox-list {
+  display: flex;
+  gap: 15px;
+}
+
+.search-form__fieldset {
+  border: 0;
+}
+
+.search-form__label {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 5px;
+}
+
+.search-form__textfield {
+  inline-size: 225px;
+  min-block-size: 27px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-inline: 0;
+  background-color: transparent;
+  color: #fff; /* зачем писать здесь код цветв как просят в курсе когда я могу его подвязать к .page и не писать его в каждом элементе отдельно? */
+  font: inherit;
+  appearance: none;
+}
+
+.search-form__textfield::placeholder {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.search-form__pseudo-checkbox {
+  inline-size: 19px;
+  block-size: 19px;
+  border: 1px solid currentColor;
+  padding: 1px;
+}
+
+.search-form__pseudo-checkbox::after {
+  content: "";
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: #fff;
+  opacity: 0;
+}
+
+.search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
+  opacity: 1;
+}
+
+.search-form__checkbox-list .search-form__label:hover .search-form__label-text {
+  text-decoration: underline;
+}
+
+
+.button { /* Шаг 5. Стилизация кнопок */
+  font: inherit; /* Берем шрифт Fira Sans Condensed и размер 18px */
+  font-weight: 700;
+  color: inherit;
+  border: 1px solid currentColor;
+  background-color: transparent;
+  min-block-size: 34px;
+}
+
+.search-form__submit-button {
+  inline-size: 194px;
+  align-self: flex-end;
+}
+
+.more-button {
+  inline-size: 100%;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.button:active {
+  background-color: #545050;
+}
+
+.button,
+.content__card-link,
+.search-form__checkbox-list .search-form__label { /* Шаг 7 курсор */
+  cursor: pointer;
+}
+
+.result__video-container,
+.content__list-container { /* Шаг 8 загрузка */
+  position: relative;
 }
